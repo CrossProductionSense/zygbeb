@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>0.6.1</Version>
+    <RithmicSdk Condition="'$(RithmicSdk)' == ''">$(QBIT_RITHMIC_SDK)</RithmicSdk>
+    <DefaultItemExcludes>$(DefaultItemExcludes);vendor/**;dist/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <!-- Options builds with the .NET SDK alone. Live market data requires a local R | API+ kit. -->
+  <ItemGroup Condition="'$(RithmicSdk)' == ''">
+    <Compile Remove="FeedClient.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RithmicSdk)' != ''">
+    <Compile Remove="OptionsOnly.cs" />
+    <Reference Include="rapiplus">
+      <HintPath>$(RithmicSdk)/rapiplus/rapiplus.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Content Include="$(RithmicSdk)/native/*" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(RithmicSdk)/rithmic_servers/*.txt" Link="vendor/rithmic_servers/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="CheckRithmicSdk" BeforeTargets="ResolveReferences" Condition="'$(RithmicSdk)' != ''">
+    <Error Condition="!Exists('$(RithmicSdk)/rapiplus/rapiplus.dll')" Text="QBIT_RITHMIC_SDK must point to a kit with rapiplus/rapiplus.dll." />
+  </Target>
+</Project>

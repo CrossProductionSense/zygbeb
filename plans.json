@@ -1,0 +1,186 @@
+[
+  {
+    "firm": "Topstep",
+    "name": "Trading Combine",
+    "note": "No optional daily loss limit. The floor stops at the starting balance.",
+    "links": [
+      "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+      "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit"
+    ],
+    "rules": {
+      "balance": 50000,
+      "target": 3000,
+      "drawdown": 2000,
+      "lock": 0,
+      "daily": 0,
+      "daily_mode": "off",
+      "consistency": 55,
+      "min_days": 2,
+      "max_contracts": 5,
+      "deadline": 0,
+      "cap": 0,
+      "mode": "live"
+    }
+  },
+  {
+    "firm": "Apex Trader Funding",
+    "name": "EOD evaluation",
+    "note": "Rithmic / WealthCharts. The daily stop pauses trading. Purchase is assumed on the selected start date.",
+    "links": [
+      "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+      "https://apextraderfunding.com/help-center/eod-accounts/eod-drawdown-explained/"
+    ],
+    "rules": {
+      "balance": 50000,
+      "target": 3000,
+      "drawdown": 2000,
+      "lock": 3000,
+      "daily": 1000,
+      "daily_mode": "pause",
+      "consistency": 0,
+      "min_days": 1,
+      "max_contracts": 6,
+      "deadline": 30,
+      "cap": 0,
+      "mode": "live"
+    }
+  },
+  {
+    "firm": "Lucid Trading",
+    "name": "LucidFlex",
+    "note": "Standard consistency, daily limit off. No 50% add-on.",
+    "links": [
+      "https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account",
+      "https://support.lucidtrading.com/en/articles/12945815-lucidflex-drawdown"
+    ],
+    "rules": {
+      "balance": 50000,
+      "target": 3000,
+      "drawdown": 2000,
+      "lock": 100,
+      "daily": 0,
+      "daily_mode": "off",
+      "consistency": 40,
+      "min_days": 3,
+      "max_contracts": 4,
+      "deadline": 0,
+      "cap": 0,
+      "mode": "live"
+    }
+  },
+  {
+    "firm": "Earn2Trade",
+    "name": "Gauntlet Mini",
+    "note": "Current fixed size. Excludes legacy progression rules. Consistency effectively requires at least four days.",
+    "links": [
+      "https://www.earn2trade.com/gauntlet-mini",
+      "https://help.earn2trade.com/en/articles/5941958-what-are-the-evaluation-rules"
+    ],
+    "rules": {
+      "balance": 50000,
+      "target": 3000,
+      "drawdown": 2000,
+      "lock": 0,
+      "daily": 1100,
+      "daily_mode": "hard",
+      "consistency": 30,
+      "min_days": 1,
+      "max_contracts": 4,
+      "deadline": 0,
+      "cap": 0,
+      "mode": "live"
+    }
+  },
+  {
+    "firm": "IQ Capital",
+    "name": "Flex · Futures",
+    "note": "$1,300 daily stop and consistency enabled. Assumes a soft daily stop, uncapped EOD trail and EOD-only floor enforcement. Contract cap unverified. Confirm your terms.",
+    "links": [
+      "https://www.iqcapital.io/futures",
+      "https://www.iqcapital.io/pricing"
+    ],
+    "rules": {
+      "balance": 50000,
+      "target": 3000,
+      "drawdown": 2000,
+      "lock": -1,
+      "daily": 1300,
+      "daily_mode": "pause",
+      "consistency": 50,
+      "min_days": 1,
+      "max_contracts": 0,
+      "deadline": 0,
+      "cap": 0,
+      "mode": "close"
+    }
+  },
+  {
+    "firm": "Tradeify",
+    "name": "Select",
+    "note": "Current 40% evaluation. The evaluation floor continues to trail. No legacy $2,500 target.",
+    "links": [
+      "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+      "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns"
+    ],
+    "rules": {
+      "balance": 50000,
+      "target": 3000,
+      "drawdown": 2000,
+      "lock": -1,
+      "daily": 0,
+      "daily_mode": "off",
+      "consistency": 40,
+      "min_days": 3,
+      "max_contracts": 4,
+      "deadline": 0,
+      "cap": 0,
+      "mode": "live"
+    }
+  },
+  {
+    "firm": "My Funded Futures",
+    "name": "Rapid",
+    "note": "Evaluation only. Daily loss limit off. Uses the EOD lock at start plus $100.",
+    "links": [
+      "https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look",
+      "https://help.myfundedfutures.com/en/articles/8348565-end-of-day-eod-drawdown-explained"
+    ],
+    "rules": {
+      "balance": 50000,
+      "target": 3000,
+      "drawdown": 2000,
+      "lock": 100,
+      "daily": 0,
+      "daily_mode": "off",
+      "consistency": 50,
+      "min_days": 2,
+      "max_contracts": 5,
+      "deadline": 0,
+      "cap": 0,
+      "mode": "live"
+    }
+  },
+  {
+    "firm": "Take Profit Trader",
+    "name": "Classic Test",
+    "note": "Classic Test only. Daily profit cap $10,000. Lock at initial balance is a modeling assumption to confirm.",
+    "links": [
+      "https://takeprofittrader.com/blog/plans",
+      "https://takeprofittrader.com/blog/3-day-evals"
+    ],
+    "rules": {
+      "balance": 50000,
+      "target": 3000,
+      "drawdown": 2000,
+      "lock": 0,
+      "daily": 0,
+      "daily_mode": "off",
+      "consistency": 50,
+      "min_days": 3,
+      "max_contracts": 6,
+      "deadline": 0,
+      "cap": 10000,
+      "mode": "live"
+    }
+  }
+]

@@ -1,0 +1,47 @@
+# Build output
+/target/
+/bridge/bin/
+/bridge/obj/
+
+# Local research register (generated trials and reports)
+/runs/
+
+# Local data and environment files
+*.csv
+*.zst
+.env
+.env.*
+*.log
+
+# Local rollback copies
+/.rollback-*/
+
+# Everything needed to build is source. SDKs, local output and private state stay local.
+/bridge/vendor/
+/bridge/dist/
+/live/
+/private/
+**/__pycache__/
+*.pyc
+*.dll
+*.exe
+*.pdb
+*.zip
+*.dbn
+*.parquet
+*.db
+*.pem
+*.key
+*.pfx
+*.trial.json
+*.summary.json
+*.report.json
+config.json
+identity.json
+*.log.*
+!/sample/nq-demo.csv
+*.env
+*.config.json
+*.dbn.*
+*.mpk.gz
+**/runs/

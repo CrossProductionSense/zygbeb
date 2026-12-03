@@ -1,0 +1,14 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+QBit Engine 0.6.1
+
+Open README.md for installation and a walkthrough.
+With Rust installed, open PowerShell here and run
+
+    cargo run --release --locked
+
+The local workspace opens at http://127.0.0.1:38427/
+The default dataset has 10 simulated NQ sessions.
+
+For the optional SPX heatmap, see bridge/README.md.
+For the live adapter, see docs/RITHMIC.md.
+For private historical data, see docs/HISTORICAL-DATA.md.

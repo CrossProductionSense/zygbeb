@@ -1,0 +1,510 @@
+[
+  {
+    "description": "Analyze saved results only. Returns risk, tails, uncertainty, trial adjustment and stability. Default capital 50000. Set detail for daily paths and group tables.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "capital": {
+          "type": "number"
+        },
+        "detail": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "validate_run"
+  },
+  {
+    "description": "Return editable futures evaluation rule presets with sources. No simulation.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "prop_plans"
+  },
+  {
+    "description": "Explicitly requested simulation only, requires agent runs permission. Apply rules from prop_plans to saved fills. Dates inside trial, calendar-day horizon, optional rolling starts.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "type": "string"
+        },
+        "horizon": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "rolling": {
+          "type": "boolean"
+        },
+        "rules": {
+          "description": "Copy the complete rules object of one prop_plans item. Review all assumptions.",
+          "type": "object"
+        },
+        "start": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "rules",
+        "start",
+        "end",
+        "horizon"
+      ],
+      "type": "object"
+    },
+    "name": "simulate_prop"
+  },
+  {
+    "description": "Return the last browser workspace snapshot, current setup, active report ID and session permissions.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "inspect_ui"
+  },
+  {
+    "description": "Get bounds, access state, default ORB settings and tool map.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "describe_engine"
+  },
+  {
+    "description": "Read up to 390 unadjusted one-minute bars. Date YYYY-MM-DD and from HH:MM New York. Set show to display in UI.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "show": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    },
+    "name": "preview_bars"
+  },
+  {
+    "description": "Read up to 1440 original CSV rows on one UTC date, including overnight. Optional from HH:MM UTC.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "type": "object"
+    },
+    "name": "raw_bars"
+  },
+  {
+    "description": "Check parameters, resolve defaults and estimate costs without trading or backtesting. Set show=true to load the UI editor.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "contracts": {
+              "type": "integer"
+            },
+            "direction": {
+              "enum": [
+                "both",
+                "long",
+                "short"
+              ],
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            },
+            "entry": {
+              "enum": [
+                "close",
+                "touch"
+              ],
+              "type": "string"
+            },
+            "entry_cutoff": {
+              "type": "string"
+            },
+            "exclude_flagged": {
+              "type": "boolean"
+            },
+            "fee_side": {
+              "type": "number"
+            },
+            "flatten": {
+              "type": "string"
+            },
+            "range_minutes": {
+              "type": "integer"
+            },
+            "range_start": {
+              "type": "string"
+            },
+            "slip_ticks": {
+              "type": "integer"
+            },
+            "split": {
+              "type": "string"
+            },
+            "start": {
+              "type": "string"
+            },
+            "stop": {
+              "enum": [
+                "edge",
+                "mid",
+                "fixed"
+              ],
+              "type": "string"
+            },
+            "stop_points": {
+              "type": "number"
+            },
+            "target_r": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "show": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object"
+    },
+    "name": "prepare_orb"
+  },
+  {
+    "description": "Run a historical simulation only when the operator enabled agent runs. Includes chronological validation. Returns summary and saved run ID.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "config": {
+          "additionalProperties": false,
+          "properties": {
+            "contracts": {
+              "type": "integer"
+            },
+            "direction": {
+              "enum": [
+                "both",
+                "long",
+                "short"
+              ],
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            },
+            "entry": {
+              "enum": [
+                "close",
+                "touch"
+              ],
+              "type": "string"
+            },
+            "entry_cutoff": {
+              "type": "string"
+            },
+            "exclude_flagged": {
+              "type": "boolean"
+            },
+            "fee_side": {
+              "type": "number"
+            },
+            "flatten": {
+              "type": "string"
+            },
+            "range_minutes": {
+              "type": "integer"
+            },
+            "range_start": {
+              "type": "string"
+            },
+            "slip_ticks": {
+              "type": "integer"
+            },
+            "split": {
+              "type": "string"
+            },
+            "start": {
+              "type": "string"
+            },
+            "stop": {
+              "enum": [
+                "edge",
+                "mid",
+                "fixed"
+              ],
+              "type": "string"
+            },
+            "stop_points": {
+              "type": "number"
+            },
+            "target_r": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "show": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "config"
+      ],
+      "type": "object"
+    },
+    "name": "run_orb"
+  },
+  {
+    "description": "Read the saved trial register, including unfinished attempts.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "list_runs"
+  },
+  {
+    "description": "Read one registered trial summary and optionally a page of trades or exclusions. Set show to display the full report.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "show": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "name": "read_run"
+  },
+  {
+    "description": "Navigate the desktop UI to a workspace tab.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "view": {
+          "enum": [
+            "market",
+            "live",
+            "options",
+            "strategy",
+            "validation",
+            "prop",
+            "trades",
+            "agents",
+            "history"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "view"
+      ],
+      "type": "object"
+    },
+    "name": "show_ui"
+  },
+  {
+    "description": "Read the local Rithmic Paper live-feed bridge status: connection state, symbols, session label and last tick time. Read-only market data; no orders.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "live_status"
+  },
+  {
+    "description": "Read the latest bid/ask/last quote and session stats for one live symbol (for example NQ or ES) from the Rithmic Paper feed. Read-only, no orders.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "live_quote"
+  },
+  {
+    "description": "Read recent live bars for one symbol (NQ, ES, GC, CL, 6E, ...). Optional tf 15s/1m/5m, range 60m/120m/390m/prev/1d/1w/1m. Each bar carries a delta value. Read-only, no orders.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "minutes": {
+          "type": "integer"
+        },
+        "range": {
+          "type": "string"
+        },
+        "show": {
+          "type": "boolean"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "tf": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "live_bars"
+  },
+  {
+    "description": "Read large trade prints (Big Trades) from the Rithmic Paper feed, filtered by minimum/maximum size and optional standard-deviation autofilter over the session, week or month. Read-only, no orders.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "max": {
+          "type": "integer"
+        },
+        "min": {
+          "type": "integer"
+        },
+        "range": {
+          "type": "string"
+        },
+        "sd": {
+          "type": "number"
+        },
+        "sd_window": {
+          "enum": [
+            "session",
+            "weekly",
+            "monthly"
+          ],
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "tf": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "live_trades"
+  },
+  {
+    "description": "Read the top-of-book depth ladder (bids and asks) for one live symbol from the Rithmic Paper feed. Read-only, no orders.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "live_book"
+  },
+  {
+    "description": "Read the SPX options exposure feed state: live session and revision, complete-through time, session archive, available exposures and expiration buckets. Read-only.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "name": "options_status"
+  },
+  {
+    "description": "Read per-minute SPX options exposure by strike for a heatmap overlay on live ES. exposure: gamma, vanna, charm, delta, dex-retail, dex-pros, dex-firms, dex-brokers or dex-all. bucket: all, 0dte, next_expiry, 0_7dte, this_week, week_rest, expiry_2, expiry_3, expiry_4, opex or eom. Optional date YYYY-MM-DD (archive), rev, and since (Unix ms) for only newer frames. Read-only; no orders.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "bucket": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "exposure": {
+          "type": "string"
+        },
+        "rev": {
+          "type": "integer"
+        },
+        "since": {
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "name": "options_heatmap"
+  }
+]

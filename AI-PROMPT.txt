@@ -1,0 +1,3 @@
+Use this QBit Engine folder as the working directory:
+
+Read AI-HANDOFF.md first, then docs\ARCHITECTURE.md. From this folder run .\qbit.ps1 connect in PowerShell. Confirm the installed version, tool count, NQ dataset match, supported strategies, agent-run permission and reserve status. Explain anything that needs development. Use English, or Algerian Arabic if I ask. Do not run any backtests or prop simulations, change files, open reserved dates or retrieve trading records during setup. Wait for my next task.

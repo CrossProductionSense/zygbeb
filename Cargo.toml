@@ -1,0 +1,21 @@
+[package]
+name = "qbit-engine"
+version = "0.6.1"
+edition = "2024"
+license = "MIT"
+description = "Local NQ futures backtesting and market research workspace"
+
+[[bin]]
+name = "QBitEngine"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = {version = "0.4", default-features = false, features=["std"]}
+chrono-tz = "0.10"
+sha2 = "0.10"
+tiny_http = "0.12"
+
+[profile.release]
+strip = true

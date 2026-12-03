@@ -1,0 +1,20 @@
+{
+  "config": {
+    "range_start": "09:30",
+    "range_minutes": 30,
+    "entry": "close",
+    "entry_cutoff": "12:00",
+    "direction": "both",
+    "stop": "edge",
+    "target_r": 1,
+    "flatten": "15:55",
+    "contracts": 1,
+    "fee_side": 2.5,
+    "slip_ticks": 1,
+    "start": "2022-12-16",
+    "split": "2022-12-23",
+    "end": "2022-12-30",
+    "exclude_flagged": true
+  },
+  "show": false
+}

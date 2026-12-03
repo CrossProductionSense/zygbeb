@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 50 50" width="50" height="50" role="img" aria-label="Q">
+  <defs>
+    <mask id="cut"><rect x="0" y="0" width="64" height="64" fill="#fff"/><rect x="36" y="36" width="28" height="28" fill="#000"/></mask>
+  </defs>
+  <circle cx="30" cy="30" r="20" fill="none" stroke="#f2efe9" stroke-width="7" mask="url(#cut)"/>
+  <rect x="39" y="39" width="15" height="15" fill="#ff5a36"/>
+</svg>

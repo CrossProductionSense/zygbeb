@@ -1,0 +1,4 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[mcp_servers.qbitengine]
+command = 'C:\path\to\qbit-engine\target\release\QBitEngine.exe'
+args = ["mcp"]
